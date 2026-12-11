@@ -1,0 +1,68 @@
+package kotlinx.coroutines.selects;
+
+import androidx.core.view.MotionEventCompat;
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlinx.coroutines.CancellableContinuationImpl;
+import kotlinx.coroutines.CoroutineScope;
+/* JADX INFO: Access modifiers changed from: package-private */
+@Metadata(d1 = {"��\f\n��\n\u0002\u0010\u0002\n��\n\u0002\u0018\u0002\u0010��\u001a\u00020\u0001\"\u0004\b��\u0010\u0002*\u00020\u0003H\u008a@"}, d2 = {"<anonymous>", "", "R", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {1, 8, 0}, xi = 48)
+@DebugMetadata(c = "kotlinx.coroutines.selects.SelectBuilderImpl$getResult$1", f = "SelectOld.kt", i = {}, l = {MotionEventCompat.AXIS_GENERIC_12}, m = "invokeSuspend", n = {}, s = {})
+/* loaded from: classes.jar:kotlinx/coroutines/selects/SelectBuilderImpl$getResult$1.class */
+public final class SelectBuilderImpl$getResult$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    int label;
+    final SelectBuilderImpl<R> this$0;
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public SelectBuilderImpl$getResult$1(SelectBuilderImpl<R> selectBuilderImpl, Continuation<? super SelectBuilderImpl$getResult$1> continuation) {
+        super(2, continuation);
+        this.this$0 = selectBuilderImpl;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
+        return new SelectBuilderImpl$getResult$1(this.this$0, continuation);
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+        return ((SelectBuilderImpl$getResult$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        CancellableContinuationImpl cancellableContinuationImpl;
+        CancellableContinuationImpl cancellableContinuationImpl2;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i = this.label;
+        try {
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                this.label = 1;
+                Object doSelect = this.this$0.doSelect(this);
+                obj = doSelect;
+                if (doSelect == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else if (i != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            } else {
+                ResultKt.throwOnFailure(obj);
+            }
+            cancellableContinuationImpl2 = ((SelectBuilderImpl) this.this$0).cont;
+            SelectOldKt.resumeUndispatched(cancellableContinuationImpl2, obj);
+            return Unit.INSTANCE;
+        } catch (Throwable th) {
+            cancellableContinuationImpl = ((SelectBuilderImpl) this.this$0).cont;
+            SelectOldKt.resumeUndispatchedWithException(cancellableContinuationImpl, th);
+            return Unit.INSTANCE;
+        }
+    }
+}
