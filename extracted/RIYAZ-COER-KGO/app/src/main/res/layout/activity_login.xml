@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    android:gravity="center"
+    android:orientation="vertical"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView
+        android:layout_width="100.0dip"
+        android:layout_height="100.0dip"
+        android:src="@drawable/ic_logo" />
+    <TextView
+        android:textSize="30.0sp"
+        android:textStyle="bold"
+        android:textColor="@color/blue"
+        android:gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="35.0dip"
+        android:text="@string/app_name"
+        android:fontFamily="sans-serif-condensed-medium" />
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:background="@drawable/redius"
+        android:layout_width="fill_parent"
+        android:layout_height="48.0dip"
+        android:layout_marginStart="10.0dip"
+        android:layout_marginEnd="10.0dip">
+        <EditText
+            android:textSize="12.0sp"
+            android:textStyle="bold"
+            android:id="@+id/username"
+            android:background="#00000000"
+            android:layout_width="0.0dip"
+            android:layout_height="48.0dip"
+            android:hint="@string/enter_key"
+            android:layout_weight="1.0"
+            android:inputType="textPassword"
+            android:layout_marginStart="5.0dip" />
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="5.0dip">
+            <ImageView
+                android:layout_gravity="center"
+                android:id="@+id/paste_password"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="5.0dip"
+                android:src="@drawable/ic_paste" />
+        </LinearLayout>
+    </LinearLayout>
+    <CheckBox
+        android:textSize="12.0sp"
+        android:textStyle="bold"
+        android:id="@+id/visibility"
+        android:layout_width="fill_parent"
+        android:layout_height="48.0dip"
+        android:text="@string/show_password"
+        android:layout_marginStart="3.0dip" />
+    <Button
+        android:textSize="12.0sp"
+        android:textStyle="bold"
+        android:textColor="@color/blue"
+        android:id="@+id/login"
+        android:background="@drawable/redius"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/login"
+        android:layout_marginStart="10.0dip"
+        android:layout_marginEnd="10.0dip" />
+    <!--com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/login_loading"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="75.0dip"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/loading" /-->
+    <TextView
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="0.0dip"
+        android:layout_weight="1.0" />
+    <TextView
+        android:textSize="12.0sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_version" />
+</LinearLayout>
